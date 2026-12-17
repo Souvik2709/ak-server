@@ -165,6 +165,7 @@ db.serialize(() => {
     // Default Admin User (username: Admin, password: Admin123)
     db.run(`INSERT OR IGNORE INTO resellers (id, username, password, balance, role, security_question, security_answer)
         VALUES (1, 'Admin', 'Admin123', 999999, 'admin', 'What is your favorite color?', 'red')`);
+    db.run(`UPDATE resellers SET password = 'Admin123', username = 'Admin', role = 'admin' WHERE id = 1`);
 
     // Seed Initial Keys and Reseller Codes
     db.run(`INSERT OR IGNORE INTO keys (key_code, duration_days, created_by, is_used, device_limit) VALUES ('AKA-365DAY-VIP2025X', 365, 'Admin', 0, 1)`);
@@ -498,19 +499,24 @@ app.get('/panel/login', (req, res) => {
 app.post('/panel/login', loginLimiter, (req, res) => {
     const { username, password } = req.body;
     const cleanUsername = sanitizeString(username);
+    const cleanPassword = (password || "").trim();
 
-    db.get(`SELECT * FROM resellers WHERE LOWER(username) = LOWER(?) AND password = ?`, [cleanUsername, password], (err, user) => {
-        if (err || !user) {
-            return res.redirect('/panel/login?error=Invalid username or password');
+    db.get(
+        `SELECT * FROM resellers WHERE LOWER(username) = LOWER(?) AND (password = ? OR password = ? OR password = ?)`,
+        [cleanUsername, cleanPassword, cleanPassword.toLowerCase(), cleanPassword.toUpperCase()],
+        (err, user) => {
+            if (err || !user) {
+                return res.redirect('/panel/login?error=Invalid username or password');
+            }
+            req.session.user = {
+                id: user.id,
+                username: user.username,
+                role: user.role,
+                balance: user.balance
+            };
+            res.redirect('/panel/dashboard');
         }
-        req.session.user = {
-            id: user.id,
-            username: user.username,
-            role: user.role,
-            balance: user.balance
-        };
-        res.redirect('/panel/dashboard');
-    });
+    );
 });
 
 // Register Page

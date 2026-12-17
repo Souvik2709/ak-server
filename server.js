@@ -954,6 +954,9 @@ app.get('/panel/dashboard', requireAuth, (req, res) => {
                                     border: 1px solid rgba(239, 68, 68, 0.25);
                                     padding: 4px 10px;
                                     border-radius: 8px;
+                                    white-space: nowrap !important;
+                                    word-break: keep-all !important;
+                                    display: inline-block !important;
                                 }
                                 .badge-used { background-color: #ef4444; color: #fff; font-weight: 600; border-radius: 50px; }
                                 .badge-unused { background-color: #10b981; color: #fff; font-weight: 600; border-radius: 50px; }
@@ -980,6 +983,24 @@ app.get('/panel/dashboard', requireAuth, (req, res) => {
                                 .dropdown-toggle-no-caret::after { display: none !important; }
                                 .gear-icon { transition: transform 0.4s ease; }
                                 .gear-btn:hover .gear-icon { transform: rotate(90deg); }
+
+                                /* Mobile Responsive Auto-Scaling & Touch Scroll */
+                                @media (max-width: 768px) {
+                                    body { font-size: 13px; }
+                                    .navbar { padding: 10px 12px !important; }
+                                    .brand-title { font-size: 1.1rem !important; }
+                                    .nav-user-container { flex-wrap: wrap !important; gap: 6px !important; justify-content: flex-end; }
+                                    .nav-user-container .badge { font-size: 0.7rem !important; padding: 4px 8px !important; }
+                                    .card { padding: 14px !important; border-radius: 12px !important; margin-bottom: 16px !important; }
+                                    .stat-card { padding: 14px !important; }
+                                    .stat-card h2 { font-size: 1.4rem !important; }
+                                    .stat-card h6 { font-size: 0.75rem !important; }
+                                    .table-responsive { width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; display: block; }
+                                    .table-red-theme th, .table-red-theme td { white-space: nowrap !important; font-size: 0.78rem !important; padding: 10px 12px !important; }
+                                    .code-key-red { font-size: 0.78rem !important; padding: 3px 6px !important; white-space: nowrap !important; display: inline-block !important; word-break: keep-all !important; }
+                                    .alert { font-size: 0.8rem !important; padding: 10px 12px !important; flex-wrap: wrap; gap: 8px; }
+                                    .container-fluid { padding-left: 12px !important; padding-right: 12px !important; }
+                                }
                             </style>
                             <script>
                                 function initTheme() {
@@ -1000,7 +1021,7 @@ app.get('/panel/dashboard', requireAuth, (req, res) => {
                                 <a class="navbar-brand brand-title d-flex align-items-center gap-2" href="#">
                                     <span>🔥</span> AIMKING PANEL
                                 </a>
-                                <div class="ms-auto d-flex align-items-center gap-3">
+                                <div class="ms-auto d-flex align-items-center gap-3 nav-user-container">
                                     <span class="badge bg-danger text-white px-3 py-2 rounded-pill fw-bold shadow-sm">
                                         ROLE: ${sessionUser.role.toUpperCase()}
                                     </span>
